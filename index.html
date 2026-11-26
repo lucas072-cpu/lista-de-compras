@@ -1,36 +1,81 @@
 <!doctype html>
 <html lang="pt-BR">
   <head>
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Lista de compras</title>
-    <link rel="stylesheet" href="index.css" />
+    <meta
+      name="description"
+      content="Organize seus itens de compras com a Quicklist."
+    />
+    <title>Lista de compras | Quicklist</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
-      href="https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&display=swap"
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap"
       rel="stylesheet"
     />
+    <link rel="stylesheet" href="index.css" />
+    <script src="./scripts.js" defer></script>
   </head>
   <body>
-    <header>
-      <img src="./assets/logo.svg" alt="logo do quicklist" />
+    <header class="site-header">
+      <img class="brand-logo" src="./assets/logo.svg" alt="Quicklist" />
     </header>
-    <main>
-      <div class="back">
-        <img src="./assets/arrow.svg" />
-        <a href="#">Voltar</a>
-      </div>
+
+    <main class="app-shell">
+      <a class="back-link" href="./">
+        <img src="./assets/arrow.svg" alt="" />
+        <span>Voltar</span>
+      </a>
 
       <h1>Compras da semana</h1>
 
-      <section>
-        <input type="text" placeholder="Adicione um novo item" /><button>
-          Adicionar item
+      <form class="item-form" id="item-form">
+        <label class="visually-hidden" for="item-input">Novo item</label>
+        <input
+          class="item-input"
+          id="item-input"
+          name="item"
+          type="text"
+          placeholder="Adicione um novo item"
+          autocomplete="off"
+          required
+        />
+        <button class="add-button" type="submit">Adicionar item</button>
+      </form>
+
+      <ul class="item-list" id="item-list" aria-label="Itens da lista"></ul>
+
+      <div class="alert" id="remove-alert" role="alert" aria-live="assertive" hidden>
+        <span class="alert-icon" aria-hidden="true">
+          <svg viewBox="0 0 20 20" fill="none">
+            <circle cx="10" cy="10" r="9" fill="white" />
+            <path
+              d="M10 5.5v5.25"
+              stroke="#C93847"
+              stroke-width="1.8"
+              stroke-linecap="round"
+            />
+            <circle cx="10" cy="13.8" r="1" fill="#C93847" />
+          </svg>
+        </span>
+        <p>O item foi removido da lista</p>
+        <button
+          class="alert-close"
+          id="alert-close"
+          type="button"
+          aria-label="Fechar aviso"
+        >
+          <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+            <path
+              d="m6 6 12 12M18 6 6 18"
+              stroke="currentColor"
+              stroke-width="2"
+              stroke-linecap="round"
+            />
+          </svg>
         </button>
-      </section>
+      </div>
     </main>
-    <script src="./scripts.js"></script>
   </body>
 </html>
