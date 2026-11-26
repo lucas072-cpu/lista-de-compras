@@ -1,0 +1,82 @@
+header {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+header img {
+  margin-top: 1.5625rem;
+  margin-bottom: 3.875rem;
+  height: 3.1875rem;
+  width: 100%;
+}
+
+.back {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 0.3rem;
+  padding-bottom: 1rem;
+}
+
+.back a {
+  text-decoration: none;
+  color: var(--color-brand);
+  font: var(--font-link);
+}
+
+.back img {
+  width: 1rem;
+}
+
+main {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  margin-inline: auto;
+  max-width: 37.25rem;
+}
+
+h1 {
+  margin-bottom: 2.75rem;
+}
+
+section {
+  display: flex;
+  gap: 1rem;
+  width: 100%;
+}
+
+input {
+  padding-inline: 1.125rem;
+  width: auto;
+  flex: 1;
+  min-height: 2.75rem;
+  border-radius: 0.7rem;
+  border: 3px solid var(--border-primary);
+}
+
+input::placeholder {
+  color: var(--content-tertiary);
+}
+
+input:hover {
+  border-color: var(--color-brand);
+}
+
+input:focus-visible {
+  border-color: var(--color-brand);
+  outline: 2px solid var(--color-brand);
+}
+
+section button {
+  flex: 0 0 9.5rem;
+  font: var(--font-label);
+  background-color: var(--color-brand);
+  color: white;
+  border-radius: 0.7rem;
+  border: none;
+}
+button:hover {
+  background-color: var(--color-brand-hover);
+}
